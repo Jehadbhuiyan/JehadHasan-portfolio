@@ -4,6 +4,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { motion, type Variants } from "framer-motion";
+
 import {
   ArrowDown,
   ArrowRight,
@@ -29,12 +30,10 @@ import {
   Wrench,
   GraduationCap,
   ArrowDownRight,
-  FileText,
-  FileCheck
 } from "lucide-react";
+
 import {
   siHtml5,
-
   siJavascript,
   siTypescript,
   siReact,
@@ -52,8 +51,8 @@ import {
   siGithub,
   siPostman,
   siVercel,
-
 } from "simple-icons";
+
 import {
   SiHtml5,
   SiCss,
@@ -73,10 +72,12 @@ import {
   SiVercel,
 } from "react-icons/si";
 
-
 import { Button } from "@/components/ui/button";
 
-// Animation variants
+// ==========================================
+// ANIMATION VARIANTS
+// ==========================================
+
 const fadeUp: Variants = {
   hidden: {
     opacity: 0,
@@ -92,7 +93,9 @@ const fadeUp: Variants = {
   },
 };
 
-// Skills
+// ==========================================
+// SKILLS DATA
+// ==========================================
 
 const skills = [
   {
@@ -137,7 +140,10 @@ const skills = [
   },
 ];
 
-// Projects
+// ==========================================
+// PROJECTS DATA
+// ==========================================
+
 const projects = [
   {
     number: "01",
@@ -179,7 +185,10 @@ const projects = [
   },
 ];
 
-// Section Heading
+// ==========================================
+// SECTION HEADING
+// ==========================================
+
 function SectionHeading({
   eyebrow,
   title,
@@ -215,6 +224,10 @@ function SectionHeading({
   );
 }
 
+// ==========================================
+// TECHNOLOGIES DATA
+// ==========================================
+
 const technologies = [
   { name: "HTML5", icon: siHtml5 },
   { name: "JavaScript", icon: siJavascript },
@@ -234,10 +247,12 @@ const technologies = [
   { name: "GitHub", icon: siGithub },
   { name: "Postman", icon: siPostman },
   { name: "Vercel", icon: siVercel },
-
 ];
 
-// Main Home Component
+// ==========================================
+// MAIN HOME COMPONENT
+// ==========================================
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -248,35 +263,32 @@ export default function Home() {
       {/* Background */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[850px]">
         <div className="grid-bg absolute inset-0" />
-
         <div className="glow-orb absolute -right-20 top-20 h-72 w-72 rounded-full bg-violet-600/20" />
-
         <div className="glow-orb absolute left-0 top-96 h-64 w-64 rounded-full bg-cyan-500/10" />
       </div>
 
-      {/* Navbar */}
+      {/* ====================================== */}
+      {/* NAVBAR */}
+      {/* ====================================== */}
 
       <header className="sticky top-0 z-50 border-b border-white/[.07] bg-[#09090b]/75 shadow-lg shadow-black/5 backdrop-blur-2xl">
-
         <div className="section-shell flex h-[76px] items-center justify-between">
-
           {/* Logo */}
-          <a
-            href="#home"
-            className="group flex items-center gap-2"
-          >
+          <a href="#home" className="group flex items-center gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10 text-sm font-black text-violet-300 transition duration-300 group-hover:rotate-6 group-hover:bg-violet-400/20">
               J
             </span>
 
             <span className="text-lg font-black tracking-tight text-white">
-              JEHAD<span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">.DEV</span>
+              JEHAD
+              <span className="bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+                .DEV
+              </span>
             </span>
           </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden items-center gap-1 rounded-full border border-white/[.07] bg-white/[.025] p-1.5 md:flex">
-
             {nav.map((item) => (
               <a
                 key={item}
@@ -288,19 +300,15 @@ export default function Home() {
                 <span className="absolute bottom-1 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-gradient-to-r from-violet-400 to-cyan-400 transition-all duration-300 group-hover:w-5" />
               </a>
             ))}
-
           </nav>
 
           {/* Right Actions */}
           <div className="flex items-center gap-3">
-
-            {/* Let's Talk */}
             <a
               href="#contact"
               className="group hidden items-center gap-2 rounded-full border border-violet-400/30 bg-violet-400/[.07] px-5 py-2.5 text-xs font-semibold text-violet-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-400/60 hover:bg-violet-400/15 hover:shadow-lg hover:shadow-violet-500/10 sm:inline-flex"
             >
               Let's Talk
-
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
 
@@ -312,68 +320,59 @@ export default function Home() {
               onClick={() => setMenuOpen(!menuOpen)}
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[.04] text-zinc-200 transition-all duration-300 hover:border-violet-400/40 hover:bg-violet-400/10 hover:text-white md:hidden"
             >
-              {menuOpen ? (
-                <X size={20} />
-              ) : (
-                <Menu size={20} />
-              )}
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
-
           </div>
         </div>
 
         {/* Mobile Navigation */}
         <div
           className={`grid overflow-hidden border-t border-white/[.06] bg-[#09090b]/95 transition-all duration-300 ease-in-out md:hidden ${menuOpen
-            ? "grid-rows-[1fr] opacity-100"
-            : "grid-rows-[0fr] border-transparent opacity-0"
+              ? "grid-rows-[1fr] opacity-100"
+              : "grid-rows-[0fr] border-transparent opacity-0"
             }`}
         >
           <div className="min-h-0 overflow-hidden">
             <nav className="section-shell flex flex-col gap-1 py-4">
-
               {nav.map((item, index) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
                   onClick={() => setMenuOpen(false)}
-                  style={{ transitionDelay: menuOpen ? `${index * 40}ms` : "0ms" }}
-                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all duration-300 hover:bg-violet-400/[.08] hover:text-violet-300 ${menuOpen
-                    ? "translate-x-0 opacity-100"
-                    : "-translate-x-3 opacity-0"
-                    } text-zinc-300`}
+                  style={{
+                    transitionDelay: menuOpen ? `${index * 40}ms` : "0ms",
+                  }}
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-zinc-300 transition-all duration-300 hover:bg-violet-400/[.08] hover:text-violet-300 ${menuOpen
+                      ? "translate-x-0 opacity-100"
+                      : "-translate-x-3 opacity-0"
+                    }`}
                 >
                   {item}
-
                   <ArrowUpRight className="h-4 w-4 text-zinc-600" />
                 </a>
               ))}
 
-              {/* Mobile Contact Button */}
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
                 className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-violet-500 px-5 py-3 text-sm font-semibold text-white transition hover:from-violet-500 hover:to-cyan-500"
               >
                 Let's Talk
-
                 <ArrowUpRight size={16} />
               </a>
-
             </nav>
           </div>
         </div>
-
       </header>
 
-
-
+      {/* ====================================== */}
       {/* HERO SECTION */}
+      {/* ====================================== */}
+
       <section
         id="home"
-        className="relative isolate overflow-hidden scroll-mt-20"
+        className="relative isolate scroll-mt-20 overflow-hidden"
       >
-        {/* Background Effects */}
         <div className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-20 h-[350px] w-[350px] -translate-x-1/2 rounded-full bg-violet-600/15 blur-[120px] sm:h-[500px] sm:w-[500px]" />
           <div className="absolute -right-32 top-1/3 h-72 w-72 rounded-full bg-cyan-500/10 blur-[100px]" />
@@ -382,10 +381,8 @@ export default function Home() {
         </div>
 
         <div className="section-shell relative grid min-h-[calc(100svh-76px)] items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.15fr_.85fr] lg:gap-10 lg:py-24">
-
           {/* LEFT CONTENT */}
           <div className="relative z-10 min-w-0">
-
             {/* Availability */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -403,7 +400,6 @@ export default function Home() {
               </span>
             </motion.div>
 
-            {/* Introduction */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -414,10 +410,7 @@ export default function Home() {
             </motion.p>
 
             {/* Animated Name */}
-            <div
-              className="mb-5"
-              style={{ perspective: "1000px" }}
-            >
+            <div className="mb-5" style={{ perspective: "1000px" }}>
               {["Jehad", "Hasan."].map((word, wordIndex) => (
                 <div
                   key={word}
@@ -442,7 +435,8 @@ export default function Home() {
                       }}
                       transition={{
                         duration: 0.65,
-                        delay: 0.45 + wordIndex * 0.45 + index * 0.075,
+                        delay:
+                          0.45 + wordIndex * 0.45 + index * 0.075,
                         ease: [0.22, 1, 0.36, 1],
                       }}
                       className={
@@ -565,18 +559,12 @@ export default function Home() {
             }}
             className="relative mx-auto w-full max-w-[350px] sm:max-w-[410px] lg:max-w-[440px]"
           >
-            {/* Background Glow */}
             <div className="absolute -inset-6 rounded-full bg-gradient-to-br from-violet-500/25 via-purple-500/10 to-cyan-400/25 blur-[65px]" />
 
-            {/* Decorative Circle */}
-            <div className="absolute -inset-3 rounded-[2.5rem] border border-violet-400/20 rotate-3 transition-transform duration-700 hover:rotate-6" />
+            <div className="absolute -inset-3 rotate-3 rounded-[2.5rem] border border-violet-400/20 transition-transform duration-700 hover:rotate-6" />
 
-            {/* Image Container */}
             <div className="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#111116] p-2 shadow-2xl shadow-violet-950/30">
-
-              {/* Profile Image */}
               <div className="relative aspect-[4/4.5] overflow-hidden rounded-[1.6rem] bg-gradient-to-br from-[#201735] via-[#11121c] to-[#10242b]">
-
                 <Image
                   src="/images/jehadh.png"
                   alt="Jehad Hasan - Full Stack Developer"
@@ -586,12 +574,9 @@ export default function Home() {
                   className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
 
-                {/* Image Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
-                {/* Bottom Profile Information */}
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-
                   <p className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                     Jehad Hasan
                   </p>
@@ -602,7 +587,6 @@ export default function Home() {
 
                   <div className="mt-4 flex items-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-emerald-400" />
-
                     <span className="text-xs text-zinc-300">
                       Available for opportunities
                     </span>
@@ -626,10 +610,7 @@ export default function Home() {
               </div>
 
               <div>
-                <p className="text-xs font-bold text-white">
-                  Clean Code
-                </p>
-
+                <p className="text-xs font-bold text-white">Clean Code</p>
                 <p className="mt-1 text-[10px] text-zinc-500">
                   Build with purpose
                 </p>
@@ -647,13 +628,11 @@ export default function Home() {
               className="absolute -right-3 bottom-24 hidden items-center gap-2 rounded-2xl border border-emerald-400/20 bg-[#111a18]/95 px-4 py-3 shadow-xl backdrop-blur-xl sm:flex"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-
               <span className="text-xs font-medium text-emerald-300">
                 Open to work
               </span>
             </motion.div>
           </motion.div>
-
         </div>
 
         {/* Scroll Indicator */}
@@ -674,10 +653,11 @@ export default function Home() {
         </motion.a>
       </section>
 
-
+      {/* ====================================== */}
       {/* TECHNOLOGY MARQUEE */}
-      <section className="relative overflow-hidden border-y border-white/[.08] bg-white/[.015] py-9">
+      {/* ====================================== */}
 
+      <section className="relative overflow-hidden border-y border-white/[.08] bg-white/[.015] py-9">
         <div className="section-shell mb-7 flex items-center justify-between gap-3">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[.3em] text-violet-300">
@@ -694,6 +674,7 @@ export default function Home() {
           </span>
         </div>
 
+        {/* First Marquee */}
         <div className="group relative flex overflow-hidden">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#09090b] to-transparent sm:w-28" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#09090b] to-transparent sm:w-28" />
@@ -728,6 +709,7 @@ export default function Home() {
           ))}
         </div>
 
+        {/* Second Marquee */}
         <div className="group relative mt-4 flex overflow-hidden">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#09090b] to-transparent sm:w-28" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#09090b] to-transparent sm:w-28" />
@@ -739,7 +721,6 @@ export default function Home() {
               className="flex w-max shrink-0 animate-marquee-reverse items-center gap-3 pr-3 group-hover:[animation-play-state:paused]"
             >
               {[
-
                 { name: "GitHub", icon: siGithub },
                 { name: "Git", icon: siGit },
                 { name: "Postman", icon: siPostman },
@@ -773,9 +754,10 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ====================================== */}
+      {/* ABOUT SECTION */}
+      {/* ====================================== */}
 
-
-      {/* About */}
       <section
         id="about"
         className="section-shell scroll-mt-28 py-24 sm:py-32"
@@ -836,7 +818,6 @@ export default function Home() {
                 and scalable.
               </p>
 
-              {/* Skills Tags */}
               <div className="mt-8 flex flex-wrap gap-2">
                 {[
                   "Frontend Development",
@@ -853,15 +834,16 @@ export default function Home() {
                 ))}
               </div>
 
-              {/* Bottom Highlight */}
               <div className="mt-9 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
                 <div className="flex -space-x-2">
                   <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111116] bg-violet-500/20">
                     <Code2 className="h-4 w-4 text-violet-300" />
                   </div>
+
                   <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111116] bg-cyan-500/20">
                     <Database className="h-4 w-4 text-cyan-300" />
                   </div>
+
                   <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111116] bg-emerald-500/20">
                     <Rocket className="h-4 w-4 text-emerald-300" />
                   </div>
@@ -886,7 +868,6 @@ export default function Home() {
             <div className="absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-cyan-500/10 blur-3xl" />
 
             <div className="relative">
-              {/* Editor Header */}
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2">
                   <Terminal className="h-5 w-5 text-violet-300" />
@@ -910,8 +891,7 @@ export default function Home() {
 
                 <p>
                   <span className="text-violet-300">const</span>{" "}
-                  <span className="text-cyan-300">developer</span>{" "}
-                  = {"{"}
+                  <span className="text-cyan-300">developer</span> = {"{"}
                 </p>
 
                 <div className="pl-4 sm:pl-5">
@@ -919,26 +899,32 @@ export default function Home() {
                     <span className="text-sky-300">name</span>:{" "}
                     <span className="text-emerald-300">"Jehad Bhuiyan"</span>,
                   </p>
+
                   <p>
                     <span className="text-sky-300">role</span>:{" "}
                     <span className="text-emerald-300">"Full Stack Developer"</span>,
                   </p>
+
                   <p>
                     <span className="text-sky-300">frontend</span>:{" "}
                     <span className="text-emerald-300">"React & Next.js"</span>,
                   </p>
+
                   <p>
                     <span className="text-sky-300">backend</span>:{" "}
                     <span className="text-emerald-300">"Node.js & APIs"</span>,
                   </p>
+
                   <p>
                     <span className="text-sky-300">database</span>:{" "}
                     <span className="text-emerald-300">"MongoDB"</span>,
                   </p>
+
                   <p>
                     <span className="text-sky-300">passion</span>:{" "}
                     <span className="text-emerald-300">"Building products"</span>,
                   </p>
+
                   <p>
                     <span className="text-sky-300">mindset</span>:{" "}
                     <span className="text-emerald-300">"Always learning"</span>
@@ -955,19 +941,13 @@ export default function Home() {
                   <span className="text-violet-300">while</span>{" "}
                   (<span className="text-orange-300">true</span>) {"{"}
                 </p>
-                <p className="pl-4 text-emerald-300">
-                  learn();
-                </p>
-                <p className="pl-4 text-emerald-300">
-                  build();
-                </p>
-                <p className="pl-4 text-emerald-300">
-                  improve();
-                </p>
+
+                <p className="pl-4 text-emerald-300">learn();</p>
+                <p className="pl-4 text-emerald-300">build();</p>
+                <p className="pl-4 text-emerald-300">improve();</p>
                 <p>{"}"}</p>
               </div>
 
-              {/* Code Card Footer */}
               <div className="mt-7 flex items-center justify-between rounded-2xl border border-white/10 bg-black/20 p-4">
                 <div>
                   <p className="text-xs font-semibold text-white">
@@ -992,7 +972,8 @@ export default function Home() {
             {
               number: "01",
               title: "Frontend",
-              description: "Creating clean, responsive and interactive user interfaces.",
+              description:
+                "Creating clean, responsive and interactive user interfaces.",
               icon: Code2,
               color: "text-violet-300",
               bg: "bg-violet-400/10",
@@ -1000,7 +981,8 @@ export default function Home() {
             {
               number: "02",
               title: "Backend",
-              description: "Building APIs, authentication and application logic.",
+              description:
+                "Building APIs, authentication and application logic.",
               icon: Database,
               color: "text-cyan-300",
               bg: "bg-cyan-400/10",
@@ -1008,7 +990,8 @@ export default function Home() {
             {
               number: "03",
               title: "Growth",
-              description: "Learning new technologies and improving through projects.",
+              description:
+                "Learning new technologies and improving through projects.",
               icon: Rocket,
               color: "text-emerald-300",
               bg: "bg-emerald-400/10",
@@ -1023,7 +1006,9 @@ export default function Home() {
                 className="group rounded-2xl border border-white/10 bg-white/[.025] p-5 transition-colors hover:border-white/20 hover:bg-white/[.045]"
               >
                 <div className="flex items-center justify-between">
-                  <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${item.bg}`}>
+                  <div
+                    className={`flex h-11 w-11 items-center justify-center rounded-xl ${item.bg}`}
+                  >
                     <Icon className={`h-5 w-5 ${item.color}`} />
                   </div>
 
@@ -1045,8 +1030,9 @@ export default function Home() {
         </div>
       </section>
 
-
-      {/* Skills */}
+      {/* ====================================== */}
+      {/* SKILLS SECTION */}
+      {/* ====================================== */}
 
       <section
         id="skills"
@@ -1073,10 +1059,8 @@ export default function Home() {
                   transition={{ delay: i * 0.08 }}
                   className="card-shine group relative overflow-hidden rounded-3xl border border-white/10 bg-[#111114] p-5 transition-all duration-300 hover:border-violet-400/30 sm:p-7"
                 >
-                  {/* Background Glow */}
                   <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-500/[.06] blur-3xl transition duration-500 group-hover:bg-violet-500/[.12]" />
 
-                  {/* Category Header */}
                   <div className="relative mb-6 flex items-center gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-violet-400/20 bg-violet-400/10">
                       <CategoryIcon className="h-5 w-5 text-violet-300" />
@@ -1086,6 +1070,7 @@ export default function Home() {
                       <h3 className="text-sm font-semibold text-white sm:text-base">
                         {group.title}
                       </h3>
+
                       <p className="mt-1 text-[11px] text-zinc-500">
                         {group.items.length} technologies
                       </p>
@@ -1096,7 +1081,6 @@ export default function Home() {
                     </span>
                   </div>
 
-                  {/* Technology Grid */}
                   <div className="relative grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     {group.items.map((item) => {
                       const TechIcon = item.icon;
@@ -1144,8 +1128,9 @@ export default function Home() {
         </div>
       </section>
 
-
-      {/* Projects */}
+      {/* ====================================== */}
+      {/* PROJECTS SECTION */}
+      {/* ====================================== */}
 
       <section
         id="projects"
@@ -1182,6 +1167,7 @@ export default function Home() {
                     <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/5">
                       <Globe2 className="h-6 w-6 text-cyan-200" />
                     </div>
+
                     <p className="text-xs font-bold tracking-[.15em] text-zinc-300">
                       {project.imageLabel}
                     </p>
@@ -1270,8 +1256,9 @@ export default function Home() {
         </div>
       </section>
 
-
-      {/* Journey */}
+      {/* ====================================== */}
+      {/* JOURNEY SECTION */}
+      {/* ====================================== */}
 
       <section
         id="journey"
@@ -1366,7 +1353,12 @@ export default function Home() {
                     </p>
 
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {["React", "Next.js", "TypeScript", "Tailwind CSS"].map((item) => (
+                      {[
+                        "React",
+                        "Next.js",
+                        "TypeScript",
+                        "Tailwind CSS",
+                      ].map((item) => (
                         <span
                           key={item}
                           className="rounded-full bg-white/[.05] px-3 py-1 text-[10px] text-zinc-400"
@@ -1398,7 +1390,12 @@ export default function Home() {
                     </p>
 
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {["Node.js", "MongoDB", "Better Auth", "Stripe"].map((item) => (
+                      {[
+                        "Node.js",
+                        "MongoDB",
+                        "Better Auth",
+                        "Stripe",
+                      ].map((item) => (
                         <span
                           key={item}
                           className="rounded-full bg-white/[.05] px-3 py-1 text-[10px] text-zinc-400"
@@ -1542,11 +1539,9 @@ export default function Home() {
         </div>
       </section>
 
-
-
-      {/* Resume */}
-
-
+      {/* ====================================== */}
+      {/* RESUME SECTION */}
+      {/* ====================================== */}
 
       <section
         id="resume"
@@ -1578,7 +1573,6 @@ export default function Home() {
 
           {/* Main Content */}
           <div className="relative p-6 sm:p-10 lg:p-14">
-
             {/* Badge */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1.5">
               <Sparkles className="h-3.5 w-3.5 text-violet-300" />
@@ -1605,7 +1599,6 @@ export default function Home() {
 
             {/* Resume Details */}
             <div className="mt-7 flex flex-wrap gap-3">
-
               <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-3 py-2.5">
                 <Code2 className="h-4 w-4 text-violet-300" />
 
@@ -1621,44 +1614,35 @@ export default function Home() {
                   Diploma in CST
                 </span>
               </div>
-
             </div>
 
-            {/* Download Button */}
+            {/* FIXED DOWNLOAD BUTTON */}
             <div className="mt-9">
-              <Button
-                asChild
-                size="lg"
-                className="group/btn relative h-13 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-violet-500 px-7 text-sm font-semibold text-white shadow-lg shadow-violet-500/20 transition-all duration-300 hover:-translate-y-1 hover:from-violet-500 hover:to-cyan-500 hover:shadow-xl hover:shadow-violet-500/30"
+              <a
+                href="/resume.pdf"
+                download="Jehad-Bhuiyan-Resume.pdf"
+                className="group/btn relative inline-flex h-12 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-violet-500 px-7 text-sm font-semibold text-white shadow-lg shadow-violet-500/20 transition-all duration-300 hover:-translate-y-1 hover:from-violet-500 hover:to-cyan-500 hover:shadow-xl hover:shadow-violet-500/30"
               >
-                <a
-                  href="/resume.pdf"
-                  download="Jehad-Bhuiyan-Resume.pdf"
-                >
-                  <Download className="mr-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-y-0.5" />
+                <Download className="mr-2 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-y-0.5" />
 
-                  Download My Resume
+                Download My Resume
 
-                  <ArrowDownRight className="ml-3 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:translate-y-1" />
-                </a>
-              </Button>
+                <ArrowDownRight className="ml-3 h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:translate-y-1" />
+              </a>
             </div>
 
             {/* PDF Info */}
             <p className="mt-4 flex items-center gap-2 text-[11px] text-zinc-500">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
-
               Ready to download
             </p>
-
           </div>
         </motion.div>
       </section>
 
-
-
-
-      {/* Contact */}
+      {/* ====================================== */}
+      {/* CONTACT SECTION */}
+      {/* ====================================== */}
 
       <section
         id="contact"
@@ -1670,7 +1654,6 @@ export default function Home() {
 
         <div className="section-shell relative">
           <div className="grid gap-14 lg:grid-cols-[1fr_.85fr] lg:items-center">
-
             {/* Left Content */}
             <div>
               <SectionHeading
@@ -1703,10 +1686,8 @@ export default function Home() {
 
               {/* Location & Availability */}
               <div className="mt-8 flex flex-wrap gap-4">
-
                 <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[.03] px-4 py-3">
                   <MapPin className="h-4 w-4 text-violet-300" />
-
                   <span className="text-sm text-zinc-400">
                     Rangpur, Bangladesh
                   </span>
@@ -1722,13 +1703,11 @@ export default function Home() {
                     Open to opportunities
                   </span>
                 </div>
-
               </div>
             </div>
 
             {/* Right Social Links */}
             <div className="relative">
-
               <div className="mb-5">
                 <p className="text-xs font-bold uppercase tracking-[.22em] text-violet-300">
                   Let's connect
@@ -1744,7 +1723,6 @@ export default function Home() {
               </div>
 
               <div className="grid gap-3">
-
                 {/* GitHub */}
                 <a
                   href="https://github.com/Jehadbhuiyan"
@@ -1753,21 +1731,16 @@ export default function Home() {
                   className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#111114] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/40 hover:bg-violet-400/[.05]"
                 >
                   <div className="flex items-center gap-4">
-
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[.05] transition group-hover:border-violet-400/30 group-hover:bg-violet-400/10">
                       <Github className="h-6 w-6 text-zinc-300 transition group-hover:text-violet-300" />
                     </div>
 
                     <div>
-                      <p className="font-semibold text-white">
-                        GitHub
-                      </p>
-
+                      <p className="font-semibold text-white">GitHub</p>
                       <p className="mt-1 text-xs text-zinc-500">
                         Explore my projects and code
                       </p>
                     </div>
-
                   </div>
 
                   <ArrowUpRight className="h-5 w-5 text-zinc-500 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-violet-300" />
@@ -1781,21 +1754,16 @@ export default function Home() {
                   className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#111114] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/40 hover:bg-blue-400/[.05]"
                 >
                   <div className="flex items-center gap-4">
-
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[.05] transition group-hover:border-blue-400/30 group-hover:bg-blue-400/10">
                       <Linkedin className="h-6 w-6 text-zinc-300 transition group-hover:text-blue-400" />
                     </div>
 
                     <div>
-                      <p className="font-semibold text-white">
-                        LinkedIn
-                      </p>
-
+                      <p className="font-semibold text-white">LinkedIn</p>
                       <p className="mt-1 text-xs text-zinc-500">
                         Let's connect professionally
                       </p>
                     </div>
-
                   </div>
 
                   <ArrowUpRight className="h-5 w-5 text-zinc-500 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-blue-400" />
@@ -1807,26 +1775,20 @@ export default function Home() {
                   className="group flex items-center justify-between rounded-2xl border border-white/10 bg-[#111114] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-rose-400/40 hover:bg-rose-400/[.05]"
                 >
                   <div className="flex items-center gap-4">
-
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/[.05] transition group-hover:border-rose-400/30 group-hover:bg-rose-400/10">
                       <Mail className="h-6 w-6 text-zinc-300 transition group-hover:text-rose-400" />
                     </div>
 
                     <div>
-                      <p className="font-semibold text-white">
-                        Email
-                      </p>
-
+                      <p className="font-semibold text-white">Email</p>
                       <p className="mt-1 text-xs text-zinc-500">
                         Send me a direct message
                       </p>
                     </div>
-
                   </div>
 
                   <ArrowUpRight className="h-5 w-5 text-zinc-500 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-rose-400" />
                 </a>
-
               </div>
 
               {/* Bottom Note */}
@@ -1838,13 +1800,15 @@ export default function Home() {
                   I'd love to hear about it. Feel free to reach out and let's create something great together.
                 </p>
               </div>
-
             </div>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
+      {/* ====================================== */}
+      {/* FOOTER */}
+      {/* ====================================== */}
+
       <footer className="border-t border-white/[.07] py-7">
         <div className="section-shell flex flex-col items-center justify-between gap-3 text-xs text-zinc-600 sm:flex-row">
           <p>
@@ -1855,7 +1819,8 @@ export default function Home() {
             href="#home"
             className="flex items-center gap-2 transition hover:text-white"
           >
-            Back to top <ArrowUpRight className="h-3.5 w-3.5" />
+            Back to top
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
       </footer>
